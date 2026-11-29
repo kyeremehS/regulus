@@ -1,0 +1,44 @@
+name: CI
+
+# Deterministic checks on every commit/PR (DESIGN §10.5 layer 1).
+# Cost tiers: this = deterministic checks; mocked integration = PRs (Phase 2);
+# full agent evals = nightly + prompt/retrieval/model changes (Phase 2/3).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      # Route modules import the DB client at load time; pg pools connect lazily,
+      # so a dummy URL satisfies the import without touching a real database.
+      DATABASE_URL: postgresql://user:pass@localhost:5432/regulus_ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      # sources/enriched/ is gitignored (derived); rebuild it from the tracked
+      # chunks + parsed dumps so eval:validate checks against real corpus ids.
+      - name: Rebuild derived corpus files
+        run: npx tsx scripts/enrich.ts
+
+      - name: Eval set valid against corpus
+        run: npm run eval:validate
+
+      - name: Build
+        run: npm run build
