@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
+/*
+ * Regulus design system — light only (the chat UI is a light product; the
+ * template's dark auto-flip caused overscroll clashes and was removed).
+ * One accent (verified-green) carries citations and focus; ink + warm neutral
+ * grounds carry everything else.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9f7;
+  --foreground: #1c1917;
+
+  /* Motion: strong curves (built-ins feel weak) — enters are ease-out,
+     sheets use the iOS drawer curve, never ease-in. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -12,15 +23,135 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* --- Motion primitives --------------------------------------------------- */
+
+/* Messages: enter once, never on scroll (occasional → standard is allowed). */
+@keyframes reg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.msg-enter {
+  animation: reg-fade-up 220ms var(--ease-out) both;
+}
+
+/* Citation panel: enter from its own side (sheet rises on mobile, glides in
+   on desktop); exit is unmounted instantly — exits must feel fast. */
+@keyframes reg-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reg-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-enter {
+  animation: reg-sheet-in 240ms var(--ease-drawer) both;
+}
+@media (min-width: 1024px) {
+  .panel-enter {
+    animation: reg-slide-in 200ms var(--ease-out) both;
+  }
+}
+@keyframes reg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.backdrop-enter {
+  animation: reg-fade 180ms var(--ease-out) both;
+}
+
+/* Thinking: staggered dots — perceived speed over spinners. */
+@keyframes reg-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.think-dot {
+  animation: reg-dot 1.2s ease-in-out infinite;
+}
+
+/* Streaming caret: state indication, blinks only while text arrives. */
+@keyframes reg-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: reg-caret 1s step-end infinite;
+}
+
+/* Lift: hover micro-motion, pointer-devices only (no sticky hover on touch). */
+.lift {
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+.lift:active {
+  transform: translateY(0);
+  transition-duration: 100ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px -4px rgb(28 25 23 / 0.1);
+  }
+}
+
+/* Press feedback for anything clickable (100–160ms, per component craft). */
+.press {
+  transition: transform 150ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg-enter,
+  .panel-enter,
+  .backdrop-enter,
+  .think-dot,
+  .caret,
+  .press:active {
+    animation: none;
+  }
+  .lift,
+  .press {
+    transition: none;
+  }
 }
