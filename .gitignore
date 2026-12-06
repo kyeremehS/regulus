@@ -47,3 +47,8 @@ next-env.d.ts
 
 # derived eval run artifacts (DB eval_runs/eval_results is the record)
 /evals/runs/
+.vercel
+.env*
+
+# vercel
+.vercel/
