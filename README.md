@@ -4,7 +4,7 @@
 
 Built as a production-style RAG and agent system with an eval harness and a cost/quality/latency dashboard. Every claim is traceable, every prompt change is gated by evals, and every point on the quality-vs-cost curve is measured.
 
-> **Status: Phase 1 complete — the thing works, and it's live.** 🌐 **https://regulus-samuel-affum-kyeremehs-projects.vercel.app** — 20 official documents (Ghanaian tax & business law), 1,856 searchable passages, a chat UI with clickable citations, full trace recording per turn. Phase 2 (eval harness) in progress — first baseline scored **75.9%** on 29 golden cases (see [Results](#baseline-results--measured-not-claimed)).
+> **Status: Phase 1 complete — the thing works, and it's live.** 🌐 **https://regulus-woad.vercel.app** — 20 official documents (Ghanaian tax & business law), 2,312 searchable passages, a chat UI with clickable citations, full trace recording per turn. Phase 2 (eval harness) in progress — first baseline scored **75.9%** on 29 golden cases (see [Results](#baseline-results--measured-not-claimed)).
 
 **Documentation:** [DESIGN.md](DESIGN.md) (the full design) · [SPEC.md](SPEC.md) (the working spec evals test against) · [progress.md](progress.md) (build tracker, change log)
 
