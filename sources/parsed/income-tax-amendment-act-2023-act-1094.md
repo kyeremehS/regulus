@@ -4,7 +4,7 @@ ID: income-tax-amendment-act-2023-act-1094
 Source: https://gra.gov.gh/wp-content/uploads/2023/04/INCOME-TAX-AMENDMENT-ACT-2023-ACT-1094.pdf
 Published: unknown
 Content hash: 26ba452ebf63d609d6b0afc15c191b458359f705f6efb94c4a6a383dd8f3f586
-Pages: 12  |  Body font size: 12.0  |  Blocks: 872  |  Headings detected: 25
+Pages: 12  |  Body font size: 12.0  |  Blocks: 870  |  Headings detected: 57
 
 REVIEW CHECKLIST (§5 gate):
   [ ] Section numbers present (e.g. '7.', '12.1')?
@@ -19,447 +19,470 @@ REVIEW CHECKLIST (§5 gate):
 
 ===== PAGE 1 =====
 
-IN'COMETAX (AMENDMENT)
-# [p1 fs=16.0] ACT,2023Act1094
-ARRANGEMENTOF
+IN'COME TAX (AMENDMENT)
+# [p1 fs=16.0] ACT,2023 Act 1094
+
+# [p1 fs=13.0] ARRANGEMENT OF
 SECTIONS
 I
-l.Section2.\inserted
+l. Section 2.\ inserted
 # [p1 fs=16.5] I
-2.Section 6of
-Act896amended
+# [p1 fs=16.0] 2. Section 6 of
+# [p1 fs=12.5] Act 896 amended
 |
-3.Section17ofAct896 amended
-4.Section 25ofAct
-896amended
-5.Sectron
-39Ainserted
-6.Section 94 ofAct896
-l.Section 100A inserted
-8.Section
-1i5ofAct896 amended
+# [p1 fs=15.5] 3. Section 17 of Act 896 amended
+# [p1 fs=16.0] 4. Section 25 of Act
+896 amended
+# [p1 fs=15.5] 5. Sectron
+39A inserted
+# [p1 fs=16.0] 6. Section 94 of Act 896
+l. Section 100A inserted
+# [p1 fs=15.5] 8. Section
+1i5 of Act 896 amended
 9.
 # [p1 fs=11.0] Section 116A inserted
-10.Section119
-ofAct896 amended
+# [p1 fs=13.5] 10. Section 119
+of Act 896 amended
 11.
-# [p1 fs=12.5] Section128ofAct896amended
+# [p1 fs=12.5] Section 128 of Act 896 amended
 12.
-Section133ofAct
+# [p1 fs=13.0] Section 133 of Act
 896 amended
-13.FirstSchedule
-toAct896amended
-14.Fourth
-ScheduletoAct
+# [p1 fs=13.0] 13. First Schedule
+to Act 896 amended
+# [p1 fs=13.0] 14. Fourth
+# [p1 fs=12.5] Schedule to Act
 896 amended
 
 ===== PAGE 2 =====
 
 )
+
 REPUBLIC OF GH.:.]..:
-TnBOrvsTuousenu
-# [p2 fs=13.5] ANDNlrr\--FoLRTH
+
+TnB Orvs Tuousenu
+# [p2 fs=13.5] AND Nlrr\--FoLRTH
 # [p2 fs=32.0] ACT
 # [p2 fs=13.5] OF THE PARLIAMENT OF
 # [p2 fs=14.0] THE
-# [p2 fs=14.0] REPUBLICCF
+# [p2 fs=14.0] REPUBLIC CF
 GHANA
 ENTITLED
+
 INCOME TAX (AMENDMENT)
 ACT,2023
-# [p2 fs=13.5] ANACTtoamend
-the Income TaxAct,201-<(Act
-896)torevise
-ratesofincome
-tax for individualsand introduce an additional
-taxbracket; introduce a ri'rthholding
+# [p2 fs=13.5] AN ACT to amend
+the Income Tax Act, 201-< (Act
+896) to revise
+rates of income
+tax for individuals and introduce an additional
+tax bracket; introduce a ri'rthholding
 tax
-rateonthe
-ofassetsandliabilities
-andon winningsIlom
+rate on the
+of assets and liabilities
+and on winnings Ilom
 lottery;
-revisethe treatment
-offoreignexchange
-losses;revisethe
+revise the treatment
+of foreign exchange
+losses; revise the
 upper
-limits forthequantification of motor
-vehicleprovide
+limits for the quantification of motor
+vehicle provide
 benefits and
-relatedmatters.
-DarnoFAssENTz
-3dApril,2023.
-Passnpby Parliament
-andassented
-to bythe president
-2Ainserted
-1.The
-Income TaxAct,2015(Act
-896).referred toin
-thisActasthe
+related matters.
+
+Darn oFAssENTz
+3d April,2023.
+
+Passnp by Parliament
+and assented
+to by the president
+2A inserted
+# [p2 fs=16.5] 1. The
+Income Tax Act, 2015 (Act
+896). referred to in
+this Act as the
 "principal
-enactment", isamendedbythe insertron
-after section2,
-chargeableincome
+enactment", is amended by the insertron
+after section 2,
+
+chargeable income
 '(Minimum
 2A. (1)
-Despitesecrion2,aperson
-mayberequired
-tocomputeandpay tax
-onamrnimumchargeable
+Despite secrion 2, a person
+may be required
+to compute and pay tax
+on a mrnimum chargeable
 
 ===== PAGE 3 =====
 
-Act,2023
-ofi.rreper cent
-ofturnover where the
+Act, 2023
+# [p3 fs=12.5] Act 1094
+
+of i.rr e per cent
+of turnover where the
 has
 been
 declarrng
-lossesforthe previous
-fiveyeari of
+losses for the previous
+five yeari of
 assessment.
 (:)
 Subsection (1)
 does
-notapplyperson
-toa
+not apply person
+to a
 (o)
 within
-firstfiveyears of
+first five years of
 commencement
-ofoperations,
+of operations,
 engaged
-infarming.,,.
-6ofAa
-896amended
+in farming.,,.
+6 of Aa
+896 amended
 2.
-Thepnncipal
+The pnncipal
 enactment is amended
-insection
-6by
+in section
+6 by
 the addition
-subparagraph(vi)
-ofparagraph (a)
-ofsubsection(2),
+subparagraph (vi)
+of paragraph (a)
+of subsection (2),
 "(vii)
 winnings
-fromlottery.,,.
-l7ofAct
-896amended,
+from lottery.,,.
+l7 of Act
+896 amended,
 3.
-# [p3 fs=13.5] Theprincipal
+# [p3 fs=13.5] The principal
 enacrment
-isamended
-section
-17bythe
+secti on
+17 by the
 substitution
-forsubsection
+for subsection
 (1),
-"(1)person
+"(1) person
 # [p3 fs=14.5] A
 who is
 ascertaining
-theincome
-ofthat
-ofanother person
+the income
+of that
+of another person
 from
-abusiness
-foryear
-aof
+a business
+for year
+a of
 assessmenr shal1
 deduct an
 unrelieved
 loss
-oftheperson
-forany
-ofthe prer-ious fir.e
+of the person
+for any
+of the prer-ious fir.e
 years
-ofassessment
-fromthe
+of assessment
+from the
 business.,,.
-25of
-# [p3 fs=13.0] Act896
-4.Thep.11n61pa1
+25 of
+# [p3 fs=13.0] Act 896
+# [p3 fs=16.5] 4. The p.11n61pa1
 enactment
-insection
-25by the
+in section
+25 by the
 ad.dition
 after subsection (3).
 "(1)
-Forpurposes
-ofascertaining the
-ofa
-forabasisperiod
+For purposes
+of ascertaining the
+of a
+for a basis period
 from
-anybusiness,
+any business,
 there shall
-bededucted
-anyforeign currency
+be deducted
+any foreign currency
 exchange
-ross,other than
+ross, other than
 aloss
-thatis
+that is
 capital
-innature,
+in nature,
 incurred
-intheproduction
-ofincome during
-thepeiiod
-ofa
+in the production
+of income during
+the peiiod
+of a
 debt claim,
 debt obligarion, or
+
 foreign currency holding
 @
-ofthatperson.
+of that person.
 
 ===== PAGE 4 =====
 
-IncomeTax (Amendment)Act,2023
-(5)Aforeignexchange lossofacapital naturemaybe
-capitalised and capital allowance may be granted undersectirn
-14inrespectof the foreignexchangeloss.
-(6)Anunrealisedforeignexchangelossshallnotbe
-allowedasadeduction.
-(7)Aforeignexchange loss ansingflomatransactitn
+Income Tax (Amendment) Act, 2023
+
+(5) A foreign exchange loss of a capital nature may be
+capitalised and capital allowance may be granted under secti rn
+14 in respect of the foreign exchange loss.
+(6) An unrealised foreign exchange loss shall not be
+allowed as a deduction.
+(7) A foreign exchange loss ansing flom a transactitn
 ".
-betweentworesident personssha11notbeallou'edasadeduction,
+between two resident persons sha11 not be allou'ed as a deduction,
+
 # [p4 fs=11.5] Section 39A inserted
-5.Theprincipalenactment1samendedbrtheLnsenlonaftersectirn
-39,of
+# [p4 fs=16.5] 5. The principal enactment 1s amended br the Lnsenlon after sectirn
+39, of
+
 gains
-"Submissionof returnforon realisationofassets aad
+"Submission of return for on realisation of assets aad
 liabilities
-39-A.Apersonwhorealisesanassetoraliabilityshall,witliin
-thrrydaysafterthe realisationoftheassetorliability,submitto
-theCommissioner-General areturnintheformdeterminedby
-theCommissioner-General.".
-Section94ofAct896amended
+39-A. A person who realises an asset or a liability shall, witliin
+thrry days after the realisation of the asset or liability, submit to
+the Commissioner-General a return in the form determined by
+the Commissioner-General. ".
+
+# [p4 fs=12.5] Section 94 of Act 896 amended
 principal
-6.Theenactmentisamendedinsection 94bythe
+# [p4 fs=16.5] 6. The enactment is amended in section 94 by the
 (4),
-substitutionforsubsectionof
-providentpersorral
-"(4)Awithdrawalfromafund or
+substitution for subsection of
+
+provident persorral
+"(4) A withdrawal from a fund or
 pension
-schemebeforethestatutoryretirementageby
-(o)permane
-anemployee duetolossofnt
+scheme before the statutory retirement age by
+
+(o) permane
+an employee due to loss of nt
 employment, or
-(b)persorral
-aself-employed personfromthe
-savingsaccount provrdedforund er
-paragraph(a)of
-subsection (2)of section109
+(b) persorral
+a self-employed person from the
+savings account provrded for und er
+paragraph (a)of
+subsection (2) of section 109
 (Act
-oftheNationalPensionsAct,20087t,6)
-(COVID-i9)pandemic
-duetotheNovelCoronavirusorthecurrent
-economichardshipis exemptfromincome taxfor2023.".
+of the National Pensions Act, 2008 7t,6)
+
+(COVID-i9) pandemic
+due to theNovel Coronavirus or the current
+economic hardship is exempt from income tax for 2023.".
 
 ===== PAGE 5 =====
 
 Incotne Tax (Amendment)
-2023Act1094
-# [p5 fs=11.5] Section100Ainserted
-7.Theprrncipal
-enactment1s
-bytheinsertion
-aftersectiorr
-100,of
+# [p5 fs=12.5] 2023 Act 1094
+
+# [p5 fs=11.5] Section 100A inserted
+# [p5 fs=16.5] 7. The prrncipal
+enactment 1s
+by the insertion
+after sectiorr
+100, of
+
 "Diwsiort
-VL'Lotren
+VL' Lotren
 Ooerations
+
 (1)
-100A.Thegains and
+100A. The gains and
 profit
-ofaperson engaged
-inarotte4.
+of a person engaged
+in a rotte4.
 operation for
-ayear ofassessment
+ayear of assessment
 shall
-bethetotal
-amountstakec
-orn'agered.
+be the total
+amount stakec
+or n'agered.
 (2)
 purposes
 For
-ofsection2,
-thechargeable
-incomeo..
-afrom
-al0tteryoperation is
-thegrossgaming
+of section 2,
+the chargeable
+income o..
+a from
+a l0ttery operation is
+the gross gaming
 revenue.
-# [p5 fs=13.5] Forpurposes
-ofsubsection(2),
-grossgaminE
-revenueis thetotal
+# [p5 fs=13.5] For purposes
+of subsection (2),
+gross gaminE
+revenue is the total
 amount
-stakedor
-wageredlessprizes
-winningspaid or
+staked or
+wagered less prizes
+winnings paid or
 pa1,.able.
 (4)
-\\'hereperson has chargeable
+\\'here person has chargeable
 income other
 than
 income fi.om a
 lottery
 operation,
-theperson
+the person
 shall be
 chargecl
 separatelr'
-rnaccordance
-withsection
+rn accordance
+with section
 1.,,.
-I15of
--A.ct896amended
-8.prircrpal
+I 15 of
+-A.ct 896 amended
+8. prircrpal
 The
 enactment
-isamended
-section115bv
+section 115 bv
 substirution
-fcrsu'!secrron
+fcr su'!secrron
 (i),
 "(.1)
-Subrectto
-subsectron(2), a
+Subrect to
+subsectron (2), a
 resident person
 sharl
-withholdra-\
-.1rrherareg of
+withhold ra-\
+.1r rhe rare g of
 specified
-lnparagraph
-theFirst
-Scheduleu'here rhat
-personpays
+ln paragraph
+the First
+# [p5 fs=11.0] Schedule u'here rhat
+person pays
+
 (,i
 anr.
-)drvidend,
-r,vinningsfrom lottery,
+) drvidend,
+r,vinnings from lottery,
 interest,
 natural
-resourcepayment, rent or
+resource payment, rent or
 royalfy
 to
-anotherperson,
+another person,
 consideration
-toanother person
-thereaiisation
-ofanasset
-oraliability,
+to another person
+the reaiisation
+of an asset
+or a liability,
 and the payrnent
 has a source
-inthe country.,,.
+in the country.,,.
 
 ===== PAGE 6 =====
 
 Ac/-1094
-IncomeTax (Amendment)Aa,2023
-# [p6 fs=11.5] Section116Ainserted
-9.Theprincipalenactment
-isamendedbytheinsertionafter
+Income Tax (Amendment) Aa, 2023
+
+# [p6 fs=11.5] Section 116A inserted
+# [p6 fs=16.5] 9. The principal enactment
+is amended by the insertion after
 st:ction
-116,of
+116, of
 "Withholding
-fromconsiderationonrealisation of
-assetsand
+from consideration on realisation of
+assets and
 liabilities
-116,4..Wherearesident person. other
-thananindividualpays
-considerationtoanother personuithrespect
-totherealisat.onof
-anassetoraliabilrn'u'hrchd,:;s
-ltitfa1lunder section
+116,4.. Where a resident person. other
+than an individual pays
+consideration to another person uith respect
+to the realisat.on of
+an asset or a liabilrn'u'hrch d,:;s
+ltit fa1l under section
 11>, the
 rirrhir,:l;
-resident personshaili::::hegross
-amountofthe
+resident person shail i::: :he gross
+amount of the
 --:l
-paymentattherare
-spe.::t;ir: :"::-::,:h8
-oftheFirst
+payment at the rare
+spe.::t;i r: :"::-::,:h 8
+of the First
 Schedu1e.".
-# [p6 fs=15.0] Section119ofAa896amended
+
+# [p6 fs=15.0] Section 119 of Aa 896 amended
 1--.
-10.The principalenactnlent
-isamendedinsec.^,::rhe
+# [p6 fs=16.5] 10. The principal enactnlent
+is amended in se c.^,:: rhe
 -',
 (,f
-substitutionfor paragaphofsubsection(1).
+substitution for paragaphof subsection (1).
 "(D
-winningsfromlottery".
-Section128
-ofAct896 amended
+winnings from lottery".
+
+# [p6 fs=12.0] Section 128
+of Act 896 amended
 principal
-11.Theenactmentis
-amended by thesubstitution for scction
-128,of
+# [p6 fs=16.5] 11. The enactment is
+amended by the substitution for scction
+128, of
+
 "Persons
-inacontrolledrelationship
+in a controlled relationship
 (1)
-128..Forthe purposes
-ofthisAct,two ormorep€rsons
-arelna
-conffolledrelationship wheretherelationship
+128.. For the purposes
+of this Act, two or more p€rsons
+are ln a
+conffolled relationship where the relationship
 belween
 persons
-theis
-thatofanindividualandarelativeof
+the is
+that of an individual and a relative of
 individual;
-(b)partners
-that ofinthesame parrnershrp;
-(r)thatofan
-entityandanassociatecfthe
+(b) partners
+that of in the same parrnershrp;
+(r) that of an
+entity and an associate c f the
 entify;
-thatofasettlor, trustee and
+that of a settlor, trustee and
 benefictary; or
-(r)inaparagraphs(a)
-casenotcoveredb1'to
+(r) in a paragraphs (a)
+case not covered b1' to
 (d),
-slchthataperson.
-notbeingan
-employee, actsinaccordancewiththe
-direction,request,
-suggestionor wishof
-another personwhether or nottheper:;on
-ina
-businessreiationshipandwhetherornot
+slch that a person.
+not being an
+employee, acts in accordance with the
+direction, request,
+suggestion or wish of
+another person whether or not the per:;on
+in a
+business reiationship and whether or not
 
 ===== PAGE 7 =====
 
 Income
 Tax (Amendment)
 2023
-drecrion.requesr,
+drecrion. requesr,
 suggestion
-or wishis
+or wish is
 communrcated
-tothat
-otherperson.
+to that
+other person.
 (2)
--\is
-anassocrare
-ofanentiry
+-\ is
+an assocrare
+of an entiry
 where
 (,i)
-theperson partrclpates. dtrectly,
+the person partrclpates. dtrectly,
 through
 one
-ormorernterposed
+or more rnterposed
 entities,
-intfie
+in tfie
 management
 or control of
-theentity;
+the entity;
 01.
 management
-orcontroi
-oftheperson and
-entifyis,directly
-orthrough
+or controi
+of the person and
+entify is, directly
+or through
 one
 or more
 interposed
@@ -469,11 +492,11 @@ by the
 same
 persons.
 ".
-Forthe purposes
-ofthis
+For the purposes
+of this
 section,
 "control',
-inrelation
+in relation
 to
 an entity,
 means
@@ -484,37 +507,37 @@ one-or
 more
 rnterposed
 entities,
-twenty_fivepercent
-moreof
+twenty_five percent
+more of
 the voting power or rights
 to
-orcaprtal
+or caprtal
 of entity;
 anrl
-,'!'"relative"
+,'!' "relative"
 in relation
-toanindivi,Jual
+to an indivi,Jual
 means
 the individual,s
-child,spouse,
+child, spouse,
 parent,
 grandparent, grandchild,
 sibling-, aunt,
 uncIe,
 nephew,
-nieceorfirst
+niece or first
 iousin,
 rncluding by
-wayof
+way of
 mal:rage or adoption.,,.
-Section133
-of896 amended
+
+# [p7 fs=11.5] Section 133
+of 896 amended
 -\m
 12.
 prrnclp-ri
-The:la;rmenr
-is amended
-insection
+The :la;rmenr
+in section
 r33by
 -
 (u)
@@ -522,34 +545,35 @@ r33by
 the rnserticn
 ""bettln-9"
 means
-anarrangement
-thatinvolves
+an arrangement
+that involves
 riskins
 mone\
-orany other
+or any other
 valiable
 thing
 ioi"-.u."t;'hi.f;
 has an
 uncertain
 result;,,;
-(b)"gain,,,
-theinsertion
+(b) "gain,,,
+the insertion
+
 ""game
-ofchance" includes
-agame
-otherthan
+of chance" includes
+a game
+other than
 lotto
-which_parriclpants,
-inanticipation
+which_ parriclpants,
+in anticipation
 winnin!-a
 reward
-onthe
-resultsofgame
+on the
+results of game
 which
 depend"on
 luck
-andwhich
+and which
 cannot be determined before'trre
 ena
 
@@ -557,220 +581,233 @@ ena
 
 A:c,1094
 2023
-ofgame,pay
-money forthe
+
+of game, pay
+money for the
 right to participirte
-inthe
+in the
 game";
-"gaming"playing a
-meansgame,
-whetherofskillor chance
-orpartly
-ofskillandpartly
-ofchancefcrstakes
+
+" gaming" playing a
+means game,
+whether of skill or chance
+or partly
+of skill and partly
+of chance fc r stakes
 hazarded
-bythe playersbut
-doesnot includrlotto,,;
-theinserrionafter"lease",
+by the players but
+does not includr lotto,,;
+
+the inserrion after "lease",
 @
-""lottery"means
-aschemewhereby
-rightsare
-soldtotake
+""lottery" means
+a scheme whereby
+rights are
+sold to take
 part.in
-adrawbylotfor
-aptzeincluding
+a draw by lot for
+aptze including
 betting,
-gamtnggame
-and anyof chance;";
-the insertion after"small
-scalemining",
+gamtng game
+and any of chance;";
+the insertion after "small
+scale mining",
 ""stake"
-includespayment or benefit
-in kindaccrued
-theright totakepart
-inanylottery
+includes payment or benefit
+in kind accrued
+the right to take part
+in any lottery
 operation;,,.
-FirstSchedule
-toAct896amended
-13.The principal
+
+First Schedule
+to Act 896 amended
+# [p8 fs=18.0] 13. The principal
 enacrment
-isamendedintheFirst
-Scheduleby
-the substitutionforparagraph
-1,of
+is amended in the First
+# [p8 fs=12.0] Schedule by
+the substitution for paragraph
+1, of
+
 "Rates of income tax
-forindividuals
-1,(1)
-Subjecttosubparagraph (3) and
-theSecond
-# [p8 fs=11.5] Schedule,thechargeable
-incomeof
-aresidentind.ivid.ual
-a yearofassessment
-is taxed at thefollowing
+for individuals
+1, (1)
+Subject to subparagraph (3) and
+the Second
+# [p8 fs=11.5] Schedule, the chargeable
+income of
+a resident ind.ivid.ual
+a year of assessment
+is taxed at the following
 rates:
 NO.
 CHARGEABLE
 INCOME
-RATE OFTAX
-1FirstGH0 4,824
+RATE OF TAX
+
+# [p8 fs=12.0] 1 First GH0 4,824
 # [p8 fs=14.0] Nil
 2.
-# [p8 fs=18.0] NextGHCL,320
+# [p8 fs=18.0] Next GHC L,320
 per
-5cent
+5 cent
 ,
-3.Next GH0
+# [p8 fs=12.0] 3. Next GH0
 1,560
-10per
+10 per
 cent
+
 4.
-NextGHf36,000
+Next GHf 36,000
 per cent
 17.5
+
 5.
-NextGHQ 196,740
-25per
+Next GHQ 196,740
+25 per
 cent
+
 6.
-NextGHC 359,556
-30per cent
-7.Exceeding
+Next GHC 359,556
+30 per cent
+
+7. Exceeding
 GHC 600,000
-35per cent
+35 per cent
 ),
+
 8
 
 ===== PAGE 9 =====
 
 Ii:;oine
 Tax (Amendment)
-2023Act1094
+# [p9 fs=12.5] 2023 Act1094
+
 (.2)
-Subjectto
-subparagraph(3),
+Subject to
+subparagraph (3),
 the chargea:le
 1:..rnte
-ofanon-resident
+of a non-resident
 individual
-a yearof
+a year of
 :ssessment is
 taxed at the rate of
-twenty-fiveper
+twenty-five per
 cent.
 # [p9 fs=13.5] Where
-thechargeable
-ofan
+the chargeable
+of an
 includes
--ndr.,'idualagarn
-fromthe realisation
+-ndr.,'idual a garn
+from the realisation
 an
 1n'esrment
 asset, less
-anylossfrom
+any loss from
 the realisation
-ofan
+of an
 rnvestment
-assetnotcharged elsewhere, the
+asset not charged elsewhere, the
 individual
-rray
-electthat
+rr ay
+elect that
 the gain
-fromthe realisation
-theinvestment
-asset,lessany
-lossfromthe
-ofthatinvestm(:nt
-asset,is taxed at the rate
+from the realisation
+the investment
+asset, less any
+loss from the
+of that investm(:nt
+asset, is taxed at the rate
 of twenty-five
-percent.
+per cent.
 (4)
 Where
-anindividual
-receivesgift
-aothertha"n
+an individual
+receives gift
+a other tha"n
 gift
-areceived
-ofbusiness
-oremployment,
+a received
+of business
+or employment,
 individual
-mayelectpay
-totax
+may elect pay
+to tax
 at the rate
-oftwenty-five
+of twenty-five
 per
 cent.
 (5)
-Theremarnder
-thechargeable
+The remarnder
+the chargeable
 the indi'rdua1
-istaxed
-at therate
+is taxed
+at the rate
 refened
-toirr
+to irr
 (')
-5gfparagr.aphr
-i'ru-r
-asthecase
+5gfparagr.aph r
+i'r u-r
+as the case
 requires.,,;
 :::: s*:s:r:-l-:r
 :::.
-suL,paragraph(1)
-ofparagraph
-3,of,
-l:r;rargeable
--income
-ofacompany
+suL,paragraph (1)
+of paragraph
+3, of,
+l:r ;rargeable
+- income
+of a company
 :
-r:r,:--:
-:t:t._Js
----andservicesprovided to the
+r:r, :--:
+:t :t ._ Js
+- -- and services provided to the
 --
 domestic
 r-rlr:.i:.:t
-l-.:
-irae zoneenterprise
-afterthe
+l-. :
+irae zone enterprise
+after the
 COnCeSSiOna:y
 j
-norr---',._--L_--
+norr- --',._- -L_--
 u
-,.r_;::t:r.n
-frtr1riaCompanyprincipallf
-engagedin
+,.r_;: :t:r.n
+frtr1ri a Company principallf
+engaged in
 hotei in;.usir-' ror
-ofassessment
+of assessment
 is taxed at the
 rate
 'ear
-ofnr-enn-fir'g
-p.,g1cent.",
+of nr-enn -fir'g
+p.,g1 cent. ",
+
 (c)the
-substirurronforparagraph 7,
+substirurron for paragraph 7,
 "Rate of
-taxonpersons
+tax on persons
 entitled
-toconcessions
+to concessions
 Sixth
 # [p9 fs=10.5] Schedule
-7.
-Therncomeperson
-ofa
-entitledto
+7 .
+The rncome person
+of a
+entitled to
 a concession
 tn
 the Sixth
 # [p9 fs=11.0] Schedule
-issubject
+is subject
 to tax
-at the rateof fivept:r
-centof
+at the rate of five pt:r
+cent of
 chargeable income.,,;
 
 ===== PAGE 10 =====
 
-Act'2023
+Act' 2023
 1094
 Act
 7,
@@ -780,147 +817,157 @@ operations
 from lottery
 on income
 tax
-"Rateof
+"Rate of
 operations
 from lottery
-aperson
+a person
 The
 7A.
 gross
 fwenry per cent otr
-atthe rate
+at the rate
 to tax
 subject
-gamingrevenue'";
+gaming revenue'";
 paragraph 8(1)(b)(ix)'
-theaddition
+the addition
 (e)
-fromlotterY,
-ofwinnings
-thecase
-"(x)in
+from lotterY,
+of winnings
+the case
+"(x) in
 at the
-grosswinnings
+gross winnings
 on
-pffcent
+pff cent
 ten
 game;
-ofeach
+of each
 end
 asset
-ofan
-ofrealisation
+of an
+of realisation
 case
-(xt)inthe
-bYaresident
+(xt)in the
+bY a resident
 Person'
-aliabilitY
-theconsideration
-percentof
+a liabilitY
+the consideration
+per cent of
 three
 received; and
 asset
-ofan
-ofrealisation
+of an
+of realisation
 case
-(xii)inthe
-anon-resident person'
+(xii) in the
+a non-resident person'
 by
-oraliability
+or a liability
 consideration
 of the
-pelcent
+pel cent
 ten
 received.";
 paragraph 8(1)(c)(ix)'
 the addition
 0
-ofanasset
-"(x)ofrealisatior'
+of an asset
+"(x) of realisatior'
 case
-inthe
+in the
 ent
 resic
 bY aPerson'
-aliabilitY
+a liabilitY
 consideration
-ofthe
-percent
+of the
+per cent
 three
 received; and
-ofanasset
-caseof
-inthe
+of an asset
+case of
+in the
 (xi)
 person'
 Ldent
 non-res
-bya
-aliability
-thecc'nsideration
+by a
+a liability
+the cc'nsideration
 cent
 ten
 Per
 received.";
 8(1Xc)'
 paragraph
-theaddition after
+the addition after
 G)
+
 10
 
 ===== PAGE 11 =====
 
 (Amendment)
-IncomeTarAa,2023Act1094
-(d)apayment
-towhichsection116Arpplies.".
-FourthScheduleto Act896amended
-14"The prrncrpal
-enactmentisamendedintheFourth
-Sclieduleby
-thesubstiruuonforthetableinparagraph1,
-NO.BENEFIT
+Income Tar Aa, 2023 Act 1094
+
+(d) a payment
+to which section 116A rpplies.".
+
+Fourth Schedule to Act 896 amended
+14" The prrncrpal
+enactment is amended in the Fourth
+Scliedule by
+the substiruuon for the table inparagraph 1,
+
+NO. BENEFIT
 RATE
-IDriver
-and vehiclewith12.5 percent
-ofth:total
+
+I Driver
+and vehicle with12.5 per cent
+of th: total
 fuel
-cashemolumentsrfthe
+cash emoluments rf the
 person up
-tta
-ma.ximumofGH01
+tt a
+ma.ximum of GH01
 500.00
 per month
-2,Vehicle
-withfuel10per
-centofthetotal
-cashemolumentsofthe
+
+2, Vehicle
+with fuel 10 per
+cent of the total
+cash emoluments of the
 personupto
 amaximumof
 GHel,250.00 per month
-J.Vehicle onlv
-5percent
-ofthetotal
-cashemolumentsofthe
+
+J. Vehicle onlv
+5 per cent
+of the total
+cash emoluments of the
 personupto
-amaximumof
+a maximumof
 per month
 # [p11 fs=10.0] GHC625.00
+
 4.
-Fuelonlyper cent
-5ofthetotal
-cashemolumentsofthe
-personupto
+Fuel only per cent
+5 of the total
+cash emoluments ofthe
+personup to
 amaxjmum
 ofGHf
 625.00permonth
-DateofGazetrenotification
+
+Date of Gazetre notification
 3rd Aprll,2023.
+
 11
 
 ===== PAGE 12 =====
 
 (IPCL A]]O/450i0.1/2023
-PRINTEDBYGIIANAPLELISHINGCOMPANY LTD,ASSE]\'IBLYPRESS.
+PRINTED BY GIIANA PLELISHING COMPANY LTD, ASSE]\'IBLY PRESS.
 -.\CCR.\
-Websrte:rvq.rv.ghanapublishing.corrEmail:info,@ghanapublishingcomTel +13-l102-66 1338/9
+Websrte:rvq.rv.ghanapublishing.corr Email:info,@ghanapublishing com Tel +13-l 102-66 1338/9

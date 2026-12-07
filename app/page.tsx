@@ -46,6 +46,16 @@ const EXAMPLES = [
 const DISCLAIMER =
   "Regulus answers from public legal sources and is not professional advice. Verify against the official sources or consult a licensed professional before acting.";
 
+/** Strip the duplicated document-title prefix and TOC dot-leaders from section paths. */
+function displayPath(fullPath: string, title: string): string {
+  let p = fullPath;
+  if (title && p.startsWith(title)) {
+    p = p.slice(title.length).replace(/^\s*>\s*/, "");
+  }
+  p = p.replace(/[.…]{4,}\s*\d*\s*$/, "").trim();
+  return p || fullPath;
+}
+
 function CitationText({ text, onCite }: { text: string; onCite: (sid: string) => void }) {
   const parts = text.split(/(\[S\d+\])/g);
   return (
@@ -343,7 +353,7 @@ export default function ChatPage() {
                               {s.documentTitle}
                             </span>
                             <span className="block truncate text-[11.5px] text-stone-500">
-                              {s.sectionPath}
+                              {displayPath(s.sectionPath, s.documentTitle)}
                               {s.pageNumber != null && ` · p. ${s.pageNumber}`}
                             </span>
                           </span>
@@ -438,7 +448,7 @@ export default function ChatPage() {
                     {panelSource.documentTitle}
                   </p>
                   <p className="mt-0.5 text-[12px] leading-snug text-stone-500">
-                    {panelSource.sectionPath}
+                    {displayPath(panelSource.sectionPath, panelSource.documentTitle)}
                     {panelSource.pageNumber != null && ` · Page ${panelSource.pageNumber}`}
                   </p>
                 </>
@@ -461,9 +471,16 @@ export default function ChatPage() {
           </div>
           {panelSource && (
             <>
-              <p className="whitespace-pre-wrap rounded-2xl border border-stone-200/80 border-l-[3px] border-l-emerald-500 bg-stone-50 p-4 text-[13px] leading-relaxed text-stone-700">
-                {panelSource.text}
-              </p>
+              <div className="space-y-3 rounded-2xl border border-stone-200/80 border-l-[3px] border-l-emerald-500 bg-stone-50 p-4 text-[13px] leading-relaxed text-stone-700">
+                {panelSource.text
+                  .split(/\n+/)
+                  .filter((para) => para.trim())
+                  .map((para, pi) => (
+                    <p key={pi} className="break-words">
+                      {para}
+                    </p>
+                  ))}
+              </div>
               <div className="mt-4 flex flex-col gap-2.5">
                 <a
                   href={panelSource.sourceUrl}

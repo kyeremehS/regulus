@@ -222,7 +222,7 @@ export function TraceCard({ trace }: { trace: TraceCardData }) {
         )}
 
         <p className="mt-4 text-xs font-medium text-zinc-400">ANSWER</p>
-        <p className="mt-1 whitespace-pre-wrap rounded-lg bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-700">
+        <p className="mt-1 whitespace-pre-wrap break-words rounded-lg bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-700">
           {trace.answer}
         </p>
 

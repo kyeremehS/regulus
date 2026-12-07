@@ -96,13 +96,19 @@ function chunkBlocks(
   docId: string,
 ): Chunk[] {
   const chunks: Chunk[] = [];
-  let current: string[] = [];
+  let current: { text: string; para?: boolean }[] = [];
   let currentTokens = 0;
   let pageStart = 0;
   let overlapCarry = "";
 
   const flush = (pageEnd: number) => {
-    const text = current.join(" ").replace(/\s+/g, " ").trim();
+    // Preserve paragraph breaks as newlines; collapse other whitespace only.
+    let text = "";
+    current.forEach((p, i) => {
+      if (i > 0) text += p.para ? "\n" : " ";
+      text += p.text;
+    });
+    text = text.replace(/[^\S\n]+/g, " ").replace(/ *\n */g, "\n").trim();
     if (!text) return;
     chunks.push({
       docId,
@@ -121,31 +127,33 @@ function chunkBlocks(
   for (const b of blocks) {
     if (!pageStart) pageStart = b.page;
     const tokens = approxTokens(b.text);
+    const startsPara = b.paraStart || b.kind === "heading";
 
     // Hard split oversized single blocks (long subsections) at sentence bounds.
     if (tokens > MAX_TOKENS) {
-      for (const piece of splitLongText(b.text)) {
-        pushPiece(piece, b.page);
+      const pieces = splitLongText(b.text);
+      for (const piece of pieces) {
+        pushPiece(piece, b.page, piece === pieces[0] && startsPara);
       }
       continue;
     }
-    pushPiece(b.text, b.page);
+    pushPiece(b.text, b.page, startsPara);
   }
 
-  function pushPiece(text: string, page: number) {
+  function pushPiece(text: string, page: number, para?: boolean) {
     const tokens = approxTokens(text);
     if (currentTokens + tokens > MAX_TOKENS && currentTokens >= TARGET_TOKENS * 0.6) {
       // Keep a small overlap: carry the tail of the flushed chunk forward.
-      const joined = current.join(" ");
+      const joined = current.map((p) => p.text).join(" ");
       overlapCarry = tailTokens(joined, OVERLAP_TOKENS);
       flush(page);
       if (overlapCarry) {
-        current = [overlapCarry];
+        current = [{ text: overlapCarry }];
         currentTokens = approxTokens(overlapCarry);
         if (pageStart === 0) pageStart = page;
       }
     }
-    current.push(text);
+    current.push(para ? { text, para: true } : { text });
     currentTokens += tokens;
   }
 

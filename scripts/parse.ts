@@ -32,6 +32,8 @@ export interface ParsedBlock {
   kind: "heading" | "body";
   text: string;
   fontSize: number;
+  /** True when a blank line precedes this one — preserved as a paragraph break downstream. */
+  paraStart?: boolean;
 }
 
 export interface ParsedDocument {
@@ -88,9 +90,12 @@ export async function parsePdf(
     const content = await page.getTextContent();
 
     // Group items into visual lines by their y position (transform[5]).
+    // Whitespace-only items (standalone spaces) are KEPT — dropping them glued
+    // word sequences like "institutionalorprofessional" for PDFs that emit
+    // spaces as separate items (caught in the citation panel 2026-12-06).
     const lines = new Map<number, { items: TextItem[]; y: number }>();
     for (const item of content.items as TextItem[]) {
-      if (!item.str?.trim()) continue;
+      if (typeof item.str !== "string" || item.str.length === 0) continue;
       const y = Math.round(item.transform[5]);
       const key = y;
       const entry = lines.get(key) ?? { items: [], y };
@@ -99,16 +104,41 @@ export async function parsePdf(
     }
 
     const sorted = [...lines.values()].sort((a, b) => b.y - a.y); // top → bottom
+    let prevY: number | null = null;
+    let prevSize = 0;
     for (const line of sorted) {
       line.items.sort((a, b) => a.transform[4] - b.transform[4]); // left → right
-      const text = line.items.map((i) => i.str).join("").replace(/\s+/g, " ").trim();
-      if (!text) continue;
 
       // Font size ≈ max item height on the line (handles mixed runs).
       const fontSize = Math.max(...line.items.map((i) => Math.abs(i.height) || 0));
+      const size = fontSize > 0 ? fontSize : 12;
+
+      // Gap-aware join: keep explicit spaces, and insert a space where two
+      // adjacent runs are a word-gap apart (some PDFs emit no space items at
+      // all). The upper bound keeps table column jumps from inventing words.
+      let text = "";
+      for (let i = 0; i < line.items.length; i++) {
+        const it = line.items[i];
+        if (i === 0) {
+          text = it.str;
+          continue;
+        }
+        const prev = line.items[i - 1];
+        const gap = it.transform[4] - (prev.transform[4] + prev.width);
+        const needsSpace =
+          !/\s$/.test(text) && !/^\s/.test(it.str) && gap > size * 0.2 && gap <= size * 1.5;
+        text += needsSpace ? " " + it.str : it.str;
+      }
+      text = text.replace(/\s+/g, " ").trim();
+      if (!text) continue;
       if (fontSize > 0) sizes.push(fontSize);
 
-      raw.push({ page: p, text, fontSize });
+      // Paragraph detection: a vertical gap > 1.6× the line height = blank line.
+      const paraStart =
+        prevY !== null && prevY - line.y > Math.max(size, prevSize) * 1.6;
+      raw.push({ page: p, text, fontSize, paraStart });
+      prevY = line.y;
+      prevSize = size;
     }
     page.cleanup();
   }
@@ -257,6 +287,7 @@ export function renderInspection(doc: ParsedDocument): string {
       lines.push("");
       lastPage = b.page;
     }
+    if (b.paraStart) lines.push(""); // paragraph break (blank line in source)
     if (b.kind === "heading") {
       lines.push(`# [p${b.page} fs=${b.fontSize.toFixed(1)}] ${b.text}`);
     } else {

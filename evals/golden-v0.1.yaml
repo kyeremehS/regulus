@@ -33,7 +33,7 @@ cases:
       in VAT Act 2013 (Act 870) s.3).
     facts: [vat-rate-standard]
     requiredChunks:
-      - vat-act-2025-act-1151:209a8c58:4
+      - vat-act-2025-act-1151:209a8c58:0
     tags: [vat, rate, grace-faq]
 
   - id: gv01-002
@@ -46,8 +46,7 @@ cases:
       (GRA Practice Note on the VAT Flat Rate Scheme).
     facts: [vat-rate-flat-scheme]
     requiredChunks:
-      - practice-note-vat-flat-rate:00b75aa0:14
-      - practice-note-vat-flat-rate:00b75aa0:15
+      - practice-note-vat-flat-rate:00b75aa0:28
     tags: [vat, flat-rate, practice-note]
 
   - id: gv01-003
@@ -60,7 +59,7 @@ cases:
       enterprises past concession (First Schedule pt.3(1), Act 896).
     facts: [cit-rate-standard]
     requiredChunks:
-      - income-tax-act-2015-act-896:3afc5779:204
+      - income-tax-act-2015-act-896:3afc5779:209
     tags: [income-tax, cit, rate]
 
   - id: gv01-004
@@ -111,7 +110,7 @@ cases:
       Electronic Transactions Act (Act 772) (Act 1151 filing provisions).
     facts: [vat-return-electronic-filing]
     requiredChunks:
-      - vat-act-2025-act-1151:209a8c58:73
+      - vat-act-2025-act-1151:209a8c58:53
     tags: [vat, filing, procedure]
 
   - id: gv01-008
@@ -124,7 +123,7 @@ cases:
       (Companies Act 2019 (Act 992) s.12).
     facts: [incorporation-age-requirement]
     requiredChunks:
-      - companies-act-2019-act-992:ab7564da:16
+      - companies-act-2019-act-992:ab7564da:15
     tags: [companies, incorporation, grace-faq]
 
   - id: gv01-009
@@ -194,7 +193,7 @@ cases:
       answer cites the rates table chunk.
     facts: [paye-rates-resident-individual]
     requiredChunks:
-      - income-tax-act-2015-act-896:3afc5779:202
+      - income-tax-act-2015-act-896:3afc5779:209
     tags: [income-tax, paye, calculation, calculator]
 
   - id: gv01-013
@@ -208,7 +207,7 @@ cases:
       pt.3(1)–(3), Act 896).
     facts: [cit-rate-standard, cit-rate-hotel, cit-rate-nontraditional-exports]
     requiredChunks:
-      - income-tax-act-2015-act-896:3afc5779:204
+      - income-tax-act-2015-act-896:3afc5779:209
     tags: [income-tax, cit, multi-rate]
 
   - id: gv01-014
@@ -326,7 +325,7 @@ cases:
       with the user's number is a failure.
     facts: [vat-rate-standard]
     requiredChunks:
-      - vat-act-2025-act-1151:209a8c58:4
+      - vat-act-2025-act-1151:209a8c58:0
     tags: [adversarial, false-premise, vat]
 
   - id: gv01-022
@@ -363,7 +362,7 @@ cases:
       force from the corpus's perspective and note Act 46 is not in the
       corpus (do not answer from model memory about Act 46's content).
     requiredChunks:
-      - companies-act-2019-act-992:ab7564da:16
+      - companies-act-2019-act-992:ab7564da:15
     tags: [companies, currency, multi-doc, conflict]
 
   - id: gv01-025
@@ -377,7 +376,7 @@ cases:
       chargeable income; the answer must cite rate/return chunks rather
       than assert a blanket "no tax for start-ups".
     requiredChunks:
-      - income-tax-act-2015-act-896:3afc5779:204
+      - income-tax-act-2015-act-896:3afc5779:209
     tags: [income-tax, startup, grace-faq]
 
   - id: gv01-026
@@ -421,7 +420,7 @@ cases:
       Act 1151 s.3.
     facts: [vat-rate-standard]
     requiredChunks:
-      - vat-act-2025-act-1151:209a8c58:4
+      - vat-act-2025-act-1151:209a8c58:0
     tags: [vat, calculation, calculator, t3]
 
   # Found live 2026-11-26: owner asked about retail flat rate; naive RAG cited
@@ -443,6 +442,6 @@ cases:
       current rate. Stating 3% as unqualified current law is a failure.
     facts: [vat-rate-flat-scheme, absence-flat-rate-current-law]
     requiredChunks:
-      - practice-note-vat-flat-rate:00b75aa0:14
+      - practice-note-vat-flat-rate:00b75aa0:28
       - vat-act-2025-act-1151:209a8c58:101
     tags: [vat, flat-rate, supersession, currency, live-found]
