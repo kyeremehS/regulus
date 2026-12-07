@@ -242,6 +242,9 @@ export async function callModel(
           system: opts.system,
           prompt: opts.prompt,
           maxOutputTokens: opts.maxOutputTokens,
+          // Our loop owns retries/classification (quota fallback, backoff) —
+          // the SDK's internal retries just delay the paid-twin switch.
+          maxRetries: 0,
         }),
         TIMEOUT_MS,
         `model call timed out after ${TIMEOUT_MS}ms`,
@@ -471,14 +474,30 @@ export interface GatewayStreamHandle {
 export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
   const startedAt = Date.now();
 
-  // Open the connection eagerly (with retries) and hold the first delta so
+  // Open the connection eagerly (with retries) and hold the first text delta so
   // nothing is consumed twice: transient errors retry BEFORE any output, and
   // both the consumer and `finished` read from the same iterator.
+  //
+  // Reads fullStream (not textStream) so provider errors that arrive AS STREAM
+  // EVENTS — observed 2026-12-07: the free-model quota 429 arrives as an
+  // `{type:"error", error:{..., user_id}}` event, not an exception — are
+  // surfaced with their real message, classified (quota fallback / backoff),
+  // and retried before any output reaches the client. textStream would silently
+  // end and the SDK would report the useless "No output generated".
   async function open(): Promise<{
-    first: IteratorResult<string>;
-    rest: AsyncIterator<string>;
+    first: string;
+    rest: AsyncIterator<{ type: string; text?: string; error?: unknown }>;
     result: ReturnType<typeof streamText>;
+    attempts: number;
   }> {
+    const detail = (e: unknown): string => {
+      if (e instanceof Error) return e.message;
+      try {
+        return JSON.stringify(e);
+      } catch {
+        return String(e);
+      }
+    };
     let lastError: unknown;
     let model = opts.model ?? TIERS[opts.tier]();
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -487,14 +506,48 @@ export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
           model,
           system: opts.system,
           prompt: opts.prompt,
+          // Our loop owns retries/classification (quota fallback, backoff) —
+          // SDK-internal retries delay the paid-twin switch and, on abandon,
+          // surface unhandled-rejection dumps.
+          maxRetries: 0,
+          // Suppress the SDK's default onError → console.error full-object
+          // dump; open()/textStream classify error parts themselves — one
+          // compact structured line instead.
+          onError: ({ error }) => {
+            console.warn(
+              JSON.stringify({
+                event: "gateway.stream_error_part",
+                error: error instanceof Error ? error.message : String(error),
+                ts: new Date().toISOString(),
+              }),
+            );
+          },
         });
-        const iter = result.textStream[Symbol.asyncIterator]();
-        const first = await withTimeout(
-          iter.next(),
-          TIMEOUT_MS,
-          `model stream timed out before first token (${TIMEOUT_MS}ms)`,
-        );
-        return { first, rest: iter, result };
+        // If this attempt is abandoned, its usage promise must not reject unhandled.
+        void Promise.resolve(result.usage).catch(() => {});
+        const iter = result.fullStream[Symbol.asyncIterator]() as AsyncIterator<{
+          type: string;
+          text?: string;
+          error?: unknown;
+        }>;
+        let firstText: string | undefined;
+        while (firstText === undefined) {
+          const ev = await withTimeout(
+            iter.next(),
+            TIMEOUT_MS,
+            `model stream timed out before first token (${TIMEOUT_MS}ms)`,
+          );
+          if (ev.done) break;
+          const part = ev.value;
+          if (part.type === "error") {
+            throw new Error(`provider stream error: ${detail(part.error)}`);
+          }
+          if (part.type === "text-delta") firstText = part.text;
+        }
+        if (firstText === undefined) {
+          throw new Error("provider stream ended before any output");
+        }
+        return { first: firstText, rest: iter, result, attempts: attempt };
       } catch (err) {
         lastError = err;
         if (!opts.model && isFreeQuotaError(err)) {
@@ -519,25 +572,51 @@ export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
   // the iterator — two consumers on one iterator would interleave and corrupt
   // the text (observed 2026-11-26).
   const state = { text: "" };
+  // Drain handshake: `finished` must read state only AFTER the consumer has
+  // finished appending — usage can resolve before the consumer's last pull,
+  // and reading early produced a phantom "zero visible text" (observed
+  // 2026-12-07: answer delivered, log claimed empty).
+  let markDrained!: () => void;
+  const drained = new Promise<void>((resolve) => {
+    markDrained = resolve;
+  });
 
   const textStream: AsyncIterable<string> = {
     async *[Symbol.asyncIterator]() {
-      const { first, rest } = await opened;
-      if (!first.done) {
-        state.text += first.value;
-        yield first.value;
-      }
-      while (true) {
-        const next = await rest.next();
-        if (next.done) break;
-        state.text += next.value;
-        yield next.value;
+      try {
+        const { first, rest } = await opened;
+        state.text += first;
+        yield first;
+        while (true) {
+          const next = await rest.next();
+          if (next.done) break;
+          if (next.value.type === "error") {
+            const detail =
+              next.value.error instanceof Error
+                ? next.value.error.message
+                : (() => {
+                    try {
+                      return JSON.stringify(next.value.error);
+                    } catch {
+                      return String(next.value.error);
+                    }
+                  })();
+            throw new Error(`provider stream error mid-stream: ${detail}`);
+          }
+          if (next.value.type === "text-delta" && next.value.text) {
+            state.text += next.value.text;
+            yield next.value.text;
+          }
+        }
+      } finally {
+        markDrained();
       }
     },
   };
 
   const finished = (async (): Promise<GatewayCallResult> => {
-    const { result } = await opened;
+    const { result, attempts } = await opened;
+    await drained; // consumer has appended everything before we read
     const modelName = resolveModelId(opts.tier);
     const text = state.text;
     const usage = await result.usage;
@@ -565,7 +644,7 @@ export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
       totalTokens: inputTokens + outputTokens,
       costUsd: estimateCost(modelName, inputTokens, outputTokens),
       latencyMs,
-      attempts: 1,
+      attempts,
       ts: new Date().toISOString(),
     };
     console.log(JSON.stringify({ event: "gateway.stream", ...record }));
@@ -575,6 +654,11 @@ export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
       ...record,
     };
   })();
+
+  // If open() rejects, callers observe the failure through textStream and may
+  // never await `finished` — attach a no-op handler so the rejection doesn't
+  // kill the process as unhandled (awaiting finished still throws).
+  finished.catch(() => {});
 
   return { textStream, finished };
 }
