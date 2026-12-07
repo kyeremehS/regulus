@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 interface Source {
   sid: string;
@@ -118,6 +118,98 @@ function ExternalIcon() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={`sources-chevron transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+    >
+      <path
+        d="M4 6.5 8 10.5l4-4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Sources list, collapsed by default: one slim pill (count + best match), cards on expand. */
+function SourcesDisclosure({
+  sources,
+  onOpen,
+}: {
+  sources: Source[];
+  onOpen: (chunkId: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const regionId = useId();
+  const best = Math.round(Math.max(...sources.map((s) => s.similarity)) * 100);
+
+  return (
+    <div className="flex max-w-[94%] flex-col sm:max-w-[88%]">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={regionId}
+        className="press flex w-full cursor-pointer items-center justify-between rounded-xl border border-stone-200 bg-white px-3 py-2 text-left text-[12px] font-medium text-stone-500 transition-[background-color,border-color] duration-150 hover:border-stone-300 hover:bg-stone-50"
+      >
+        <span className="flex items-center gap-2">
+          <span className="rounded-md border border-emerald-100 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+            {sources.length} sources
+          </span>
+          <span className="tabular-nums">top match {best}%</span>
+        </span>
+        <ChevronIcon open={open} />
+      </button>
+
+      {/* grid-rows 0fr→1fr: smooth, interruptible height animation; inert keeps
+          collapsed cards out of the tab order */}
+      <div
+        className={`sources-collapse grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+        id={regionId}
+      >
+        <div className="overflow-hidden" inert={!open}>
+          <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
+            {sources.map((s) => (
+              <button
+                key={s.sid}
+                onClick={() => onOpen(s.chunkId)}
+                title={`${s.documentTitle} — ${s.sectionPath}`}
+                className="lift press flex cursor-pointer items-center gap-2.5 rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-left"
+              >
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-emerald-100 bg-emerald-50 text-[11px] font-semibold text-emerald-700">
+                  {s.sid}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-medium text-stone-800">
+                    {s.documentTitle}
+                  </span>
+                  <span className="block truncate text-[11.5px] text-stone-500">
+                    {displayPath(s.sectionPath, s.documentTitle)}
+                    {s.pageNumber != null && ` · p. ${s.pageNumber}`}
+                  </span>
+                </span>
+                <span className="shrink-0 rounded-md bg-stone-100 px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums text-stone-500">
+                  {Math.round(s.similarity * 100)}%
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -331,39 +423,12 @@ export default function ChatPage() {
                   </p>
                 </div>
 
-                {/* Referencing: "Sources" cards with match confidence */}
+                {/* Referencing: collapsed pill by default, cards on expand */}
                 {msg.sources && msg.sources.length > 0 && (
-                  <div className="flex max-w-[94%] flex-col gap-1.5 sm:max-w-[88%]">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-                      Sources
-                    </p>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {msg.sources.map((s) => (
-                        <button
-                          key={s.sid}
-                          onClick={() => openCitation(s.chunkId)}
-                          title={`${s.documentTitle} — ${s.sectionPath}`}
-                          className="lift press flex cursor-pointer items-center gap-2.5 rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-left"
-                        >
-                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-emerald-100 bg-emerald-50 text-[11px] font-semibold text-emerald-700">
-                            {s.sid}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[13px] font-medium text-stone-800">
-                              {s.documentTitle}
-                            </span>
-                            <span className="block truncate text-[11.5px] text-stone-500">
-                              {displayPath(s.sectionPath, s.documentTitle)}
-                              {s.pageNumber != null && ` · p. ${s.pageNumber}`}
-                            </span>
-                          </span>
-                          <span className="shrink-0 rounded-md bg-stone-100 px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums text-stone-500">
-                            {Math.round(s.similarity * 100)}%
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  <SourcesDisclosure
+                    sources={msg.sources}
+                    onOpen={(chunkId) => openCitation(chunkId)}
+                  />
                 )}
 
                 {/* Trace: compact metadata pills */}

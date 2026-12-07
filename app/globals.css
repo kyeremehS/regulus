@@ -154,4 +154,8 @@ body {
   .press {
     transition: none;
   }
+  .sources-collapse,
+  .sources-chevron {
+    transition-duration: 0ms !important;
+  }
 }
