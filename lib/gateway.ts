@@ -15,7 +15,7 @@ import { generateText, streamText, type LanguageModel } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
-// --- Tiers (D1 revised 2026-11-16) -----------------------------------------
+// --- Tiers (D1 revised 2026-11-16; free-first failover added 2026-12-06) ----
 // Two named tiers, provider-agnostic: which backend serves them is resolved
 // at call time, never hardcoded elsewhere (DESIGN §6).
 //
@@ -23,31 +23,35 @@ import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 //   1. MODEL_PROVIDER=openrouter|openai  (explicit override)
 //   2. default: "openrouter" when OPENROUTER_API_KEY is set, else "openai"
 //
-// While OpenAI credits are exhausted we run on OpenRouter's free tier
-// (`:free` model ids — $0/token, no credit card, 20 req/min + 50 req/day on a
-// fresh account). Free ids are env-swappable (MODEL_SMALL / MODEL_LARGE)
-// because the free roster rotates; tiers stay stable so the app never
-// hardcodes a model id. When the OpenAI key returns: MODEL_PROVIDER=openai.
+// FREE-FIRST WITH PAID FAILOVER (2026-12-06): each tier is a {free, paid}
+// pair of the SAME model. Calls go to the `:free` id first; when OpenRouter's
+// daily quota trips (`free-models-per-day`), the gateway notes the cap and
+// serves the paid twin for the rest of the UTC day, then returns to free at
+// the daily reset — automatically. Env overrides (MODEL_SMALL/MODEL_LARGE)
+// pin a single id; a pinned `:free` id keeps the failover (paid = id minus
+// `:free`), a pinned paid id never touches free.
 //
-// NOTE (observed 2026-11-16): the free tier defaults are REASONING models —
-// they emit thinking tokens before the visible answer, counted as output
-// tokens. Give calls headroom (maxOutputTokens ≥ ~256, or leave unset) or
-// the budget is consumed by reasoning and `text` comes back empty.
+// NOTE (observed 2026-11-16): free tier defaults are REASONING models —
+// give calls headroom (maxOutputTokens ≥ ~256, or leave unset) or thinking
+// consumes the whole budget and `text` comes back empty.
 
 export const DEFAULT_MODELS = {
   openrouter: {
     /** Nemotron 3.5 Lightning — 3B active/30B MoE, high-throughput agentic (§8) */
-    small: "nvidia/nemotron-3.5-lightning:free",
+    small: { free: "nvidia/nemotron-3.5-lightning:free", paid: "nvidia/nemotron-3.5-lightning" },
     /** Nemotron 3 Ultra — 55B active/550B MoE, open frontier reasoning + orchestration (§8) */
-    large: "nvidia/nemotron-3-ultra-550b-a55b:free",
+    large: {
+      free: "nvidia/nemotron-3-ultra-550b-a55b:free",
+      paid: "nvidia/nemotron-3-ultra-550b-a55b",
+    },
     /** OpenAI text-embedding-3-small via OpenRouter — 1536 dims, matches the schema's vector(1536).
      *  Decided 2026-11-26 over local fastembed: one key for chat+embed, works on Vercel at query
      *  time (no ONNX payload on serverless), and the whole corpus embeds for ~$0.007. */
     embed: "openai/text-embedding-3-small",
   },
   openai: {
-    small: "gpt-5-nano",
-    large: "gpt-5",
+    small: { free: "gpt-5-nano", paid: "gpt-5-nano" },
+    large: { free: "gpt-5", paid: "gpt-5" },
     embed: "text-embedding-3-small",
   },
 } as const;
@@ -65,10 +69,50 @@ export function resolveProvider(): ProviderName {
   return process.env.OPENROUTER_API_KEY ? "openrouter" : "openai";
 }
 
-export function resolveModelId(tier: "small" | "large"): string {
+// --- Free-quota state -------------------------------------------------------
+
+// How long the free quota stays considered exhausted: until the next OpenRouter
+// daily reset (00:00 UTC). Module-level = per serverless instance; a cold
+// instance pays one fast 429 before switching, which is the correct trade.
+let freeCappedUntilMs = 0;
+
+/** OpenRouter's daily free-model limit was tripped — serve paid until the UTC-day reset. */
+export function noteFreeQuotaHit(): void {
+  const now = new Date();
+  const until = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+  if (until > freeCappedUntilMs) {
+    freeCappedUntilMs = until;
+    console.warn(
+      JSON.stringify({
+        event: "gateway.free_quota_active",
+        note: "free-models-per-day limit hit — serving paid twins until 00:00 UTC",
+        until: new Date(until).toISOString(),
+        ts: now.toISOString(),
+      }),
+    );
+  }
+}
+
+/** True when an error is OpenRouter's daily free-model quota (not a generic 429). */
+export function isFreeQuotaError(err: unknown): boolean {
+  const msg = String((err as Error)?.message ?? err);
+  return msg.includes("free-models-per-day") || /rate limit[^.]*free[- ]model/i.test(msg);
+}
+
+function tierPair(tier: "small" | "large"): { free: string; paid: string } {
   const override = process.env[tier === "small" ? "MODEL_SMALL" : "MODEL_LARGE"];
-  if (override) return override;
+  if (override) {
+    return override.endsWith(":free")
+      ? { free: override, paid: override.slice(0, -":free".length) }
+      : { free: override, paid: override };
+  }
   return DEFAULT_MODELS[resolveProvider()][tier];
+}
+
+/** The id to USE for this call: paid while the free quota is considered exhausted. */
+export function resolveModelId(tier: "small" | "large"): string {
+  const pair = tierPair(tier);
+  return Date.now() < freeCappedUntilMs ? pair.paid : pair.free;
 }
 
 export function resolveEmbedModelId(): string {
@@ -184,13 +228,14 @@ export function estimateCost(
 export async function callModel(
   opts: GatewayCallOptions,
 ): Promise<GatewayCallResult> {
-  const model = opts.model ?? TIERS[opts.tier]();
-  const modelName = typeof model === "string" ? model : (model.modelId ?? opts.tier);
+  let model = opts.model ?? TIERS[opts.tier]();
   const startedAt = Date.now();
 
   let lastError: unknown;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
+      const modelName =
+        typeof model === "string" ? model : (model.modelId ?? opts.tier);
       const result = await withTimeout(
         generateText({
           model,
@@ -240,6 +285,14 @@ export async function callModel(
       return { text, usage: { inputTokens, outputTokens, totalTokens: inputTokens + outputTokens }, ...record };
     } catch (err) {
       lastError = err;
+      // Free-quota trip → note the cap and immediately retry on the paid twin
+      // (same model, `:free` stripped): no backoff, this is a plan change not
+      // a transient failure. Skipped for injected test models.
+      if (!opts.model && isFreeQuotaError(err)) {
+        noteFreeQuotaHit();
+        model = TIERS[opts.tier](); // resolves to the paid id now
+        continue;
+      }
       if (!isRetryable(err) || attempt === MAX_ATTEMPTS) break;
       await sleep(BACKOFF_MS[Math.min(attempt - 1, BACKOFF_MS.length - 1)]);
     }
@@ -427,10 +480,11 @@ export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
     result: ReturnType<typeof streamText>;
   }> {
     let lastError: unknown;
+    let model = opts.model ?? TIERS[opts.tier]();
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       try {
         const result = streamText({
-          model: opts.model ?? TIERS[opts.tier](),
+          model,
           system: opts.system,
           prompt: opts.prompt,
         });
@@ -443,6 +497,11 @@ export function streamModel(opts: GatewayStreamOptions): GatewayStreamHandle {
         return { first, rest: iter, result };
       } catch (err) {
         lastError = err;
+        if (!opts.model && isFreeQuotaError(err)) {
+          noteFreeQuotaHit();
+          model = TIERS[opts.tier](); // paid twin
+          continue;
+        }
         if (!isRetryable(err) || attempt === MAX_ATTEMPTS) break;
         await sleep(BACKOFF_MS[Math.min(attempt - 1, BACKOFF_MS.length - 1)]);
       }
