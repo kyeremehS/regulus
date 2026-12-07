@@ -16,7 +16,7 @@ set:
   corpusVersion: "0.1.0"
   seedSource: >-
     GRA FAQ pages (gra.gov.gh, 13 pages) + corpus-derived facts, 2026-11-09.
-    To be refined to v0.2 with KPMG practitioner questions.
+    To be refined to v0.2 with external practitioner questions.
 
 cases:
 

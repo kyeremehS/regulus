@@ -139,7 +139,7 @@ facts:
     expected: ["20%", "20 percent"]
     chunks:
       - wht-guide-codes-rates-2015:effdf895:0
-    note: WHT table 2015, code WNONGSF. TABLE NOTE 2026-12-06 — the 2015 WHT guide prints bare rates under a 'Rate %' column header, so the literal expected string ('20%'/'8%') does not appear in the corpus — chunk anchors are the table rows themselves. The dividend 8%-vs-table-20% discrepancy is flagged for the KPMG session (v0.2 review packet).
+    note: WHT table 2015, code WNONGSF. TABLE NOTE 2026-12-06 — the 2015 WHT guide prints bare rates under a 'Rate %' column header, so the literal expected string ('20%'/'8%') does not appear in the corpus — chunk anchors are the table rows themselves. The dividend 8%-vs-table-20% discrepancy is flagged for the practitioner review session (v0.2 review packet).
 
   - id: wht-nonresident-management-technical
     label: WHT — management & technical service fees, non-resident
@@ -147,7 +147,7 @@ facts:
     expected: ["20%", "20 percent"]
     chunks:
       - wht-guide-codes-rates-2015:effdf895:0
-    note: WHT table 2015, code WNONMTSF. TABLE NOTE 2026-12-06 — the 2015 WHT guide prints bare rates under a 'Rate %' column header, so the literal expected string ('20%'/'8%') does not appear in the corpus — chunk anchors are the table rows themselves. The dividend 8%-vs-table-20% discrepancy is flagged for the KPMG session (v0.2 review packet).
+    note: WHT table 2015, code WNONMTSF. TABLE NOTE 2026-12-06 — the 2015 WHT guide prints bare rates under a 'Rate %' column header, so the literal expected string ('20%'/'8%') does not appear in the corpus — chunk anchors are the table rows themselves. The dividend 8%-vs-table-20% discrepancy is flagged for the practitioner review session (v0.2 review packet).
 
   - id: wht-nonresident-dividend-interest
     label: WHT — dividends & interest, non-resident (final)
@@ -155,7 +155,7 @@ facts:
     expected: ["8%", "8 percent"]
     chunks:
       - wht-guide-codes-rates-2015:effdf895:0
-    note: WHT table 2015, codes WNODF / WNONIICF. TABLE NOTE 2026-12-06 — the 2015 WHT guide prints bare rates under a 'Rate %' column header, so the literal expected string ('20%'/'8%') does not appear in the corpus — chunk anchors are the table rows themselves. The dividend 8%-vs-table-20% discrepancy is flagged for the KPMG session (v0.2 review packet).
+    note: WHT table 2015, codes WNODF / WNONIICF. TABLE NOTE 2026-12-06 — the 2015 WHT guide prints bare rates under a 'Rate %' column header, so the literal expected string ('20%'/'8%') does not appear in the corpus — chunk anchors are the table rows themselves. The dividend 8%-vs-table-20% discrepancy is flagged for the practitioner review session (v0.2 review packet).
 
   # --- VAT return / compliance ------------------------------------------------
   - id: vat-return-electronic-filing

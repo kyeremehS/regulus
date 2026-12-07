@@ -62,7 +62,7 @@ The naive single-call pipeline's first full score on the golden set (`evals/gold
 | Latency p50 / p95 | 12.9s / 45.9s *(free-tier model)* |
 | Cost of the full 29-case run | $0.0000075 |
 
-**What the failures teach** (Phase 2's raw material): the bucket-level shape held *identical* across three measured runs (15/17 · 3/5 · 4/5 · 0/2) while individual failures churned — pure model variance plus one corpus change (parser fix → finer sectioning → exact-fragment recall harder, which is precisely what Phase 3's hybrid search must fix); one **ground-truth conflict now fails mechanically** — the 2015 WHT guide's dividend rate says 20 while `facts.yaml` expected 8% (flagged for the KPMG review); one abstention boundary consistently fails (answers an evasion-planning request); and the calculator cases fail by design until Phase 4.
+**What the failures teach** (Phase 2's raw material): the bucket-level shape held *identical* across three measured runs (15/17 · 3/5 · 4/5 · 0/2) while individual failures churned — pure model variance plus one corpus change (parser fix → finer sectioning → exact-fragment recall harder, which is precisely what Phase 3's hybrid search must fix); one **ground-truth conflict now fails mechanically** — the 2015 WHT guide's dividend rate says 20 while `facts.yaml` expected 8% (flagged for the practitioner review); one abstention boundary consistently fails (answers an evasion-planning request); and the calculator cases fail by design until Phase 4.
 
 Run snapshots: persisted `eval_runs`/`eval_results` rows (the record) + local `evals/runs/*.json` (gitignored); per-case traces in `/admin/traces` (question prefix `[eval:`). Before/after comparison tables land here when Phases 3–6 complete (§21).
 
