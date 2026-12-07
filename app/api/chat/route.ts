@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "message is required" }, { status: 400 });
   }
   if (message.length > 4_000) {
-    return Response.json({ error: "message too long (max 4,000 chars)" }, { status: 400 });
+    return Response.json({ error: "message too long (4,000 max)" }, { status: 400 });
   }
 
   const turnStartedAt = Date.now();
@@ -156,7 +156,7 @@ export async function POST(request: Request) {
         error: streamError,
       });
       if (streamError) {
-        safeEnqueue({ type: "error", message: "the answer stream failed — please retry" });
+        safeEnqueue({ type: "error", message: "stream failed, retry" });
       } else if (doneTrace) {
         safeEnqueue({ type: "done", trace: doneTrace, conversationId });
       }

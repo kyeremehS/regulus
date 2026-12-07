@@ -82,7 +82,7 @@ export default async function AdminTracesPage({
             {rows.length} recent turns · one trace per chat turn (§10.1)
             {!expected && (
               <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-amber-700">
-                ADMIN_KEY unset — open to anyone; set it before deploying
+                ADMIN_KEY unset: open access. Set it before deploying.
               </span>
             )}
           </p>
@@ -91,7 +91,7 @@ export default async function AdminTracesPage({
 
       {rows.length === 0 && (
         <p className="rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-500">
-          No traces yet — ask something in the chat first.
+          No traces yet. Ask a question first.
         </p>
       )}
 

@@ -13,9 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Regulus — Ghana Regulatory Research Assistant",
-  description:
-    "Cited answers to Ghanaian tax and business regulation questions, grounded in the Income Tax Act, VAT Acts, practice notes and the Companies Act.",
+  title: "Regulus: Ghana Regulatory Research Assistant",
+  description: "Cited answers to Ghanaian tax and business regulation.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

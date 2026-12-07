@@ -44,7 +44,7 @@ const EXAMPLES = [
 ];
 
 const DISCLAIMER =
-  "Regulus answers from public legal sources and is not professional advice. Verify against the official sources or consult a licensed professional before acting.";
+  "Not professional advice. Verify against the official sources before acting.";
 
 /** Strip the duplicated document-title prefix and TOC dot-leaders from section paths. */
 function displayPath(fullPath: string, title: string): string {
@@ -186,7 +186,7 @@ function SourcesDisclosure({
               <button
                 key={s.sid}
                 onClick={() => onOpen(s.chunkId)}
-                title={`${s.documentTitle} — ${s.sectionPath}`}
+                title={`${s.documentTitle} · ${s.sectionPath}`}
                 className="lift press flex cursor-pointer items-center gap-2.5 rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-left"
               >
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-emerald-100 bg-emerald-50 text-[11px] font-semibold text-emerald-700">
@@ -315,12 +315,13 @@ export default function ChatPage() {
         }
       }
     } catch (err) {
+      console.error("chat request failed:", err);
       setMessages((m) => {
         const copy = [...m];
         const last = copy[copy.length - 1];
         copy[copy.length - 1] = {
           ...last,
-          error: `Could not get an answer (${String(err)}). Please retry.`,
+          error: "Could not get an answer. Retry.",
         };
         return copy;
       });
@@ -350,7 +351,7 @@ export default function ChatPage() {
             </span>
           </div>
           <span className="rounded-full border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium tabular-nums text-stone-500">
-            20 sources · 1,856 passages
+            20 sources · 2,312 passages
           </span>
         </div>
       </header>
@@ -368,8 +369,7 @@ export default function ChatPage() {
                   Ask Ghanaian tax & business law
                 </h1>
                 <p className="max-w-md text-[15px] leading-relaxed text-stone-500">
-                  Every answer cites the exact passage it came from — or says
-                  plainly when one cannot be found.
+                  Every answer cites its source, or says when there is none.
                 </p>
               </div>
               <div className="mt-3 grid w-full max-w-lg grid-cols-1 gap-2 sm:grid-cols-2">
@@ -470,7 +470,7 @@ export default function ChatPage() {
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask a question about Ghanaian tax or business law…"
+            placeholder="Ask about tax and business law in Ghana…"
             className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-stone-900 outline-none placeholder:text-stone-400"
             disabled={streaming}
             maxLength={4000}
@@ -553,7 +553,7 @@ export default function ChatPage() {
                   rel="noopener noreferrer"
                   className="press inline-flex w-fit cursor-pointer items-center gap-1.5 text-[13px] font-medium text-emerald-700 underline-offset-4 transition duration-150 hover:text-emerald-800 hover:underline"
                 >
-                  Open the official source PDF
+                  Open official PDF
                   <ExternalIcon />
                 </a>
                 <p className="break-all font-mono text-[10px] leading-relaxed text-stone-400">
