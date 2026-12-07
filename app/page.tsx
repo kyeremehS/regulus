@@ -43,8 +43,7 @@ const EXAMPLES = [
   "What is the procedure for objecting to a tax assessment?",
 ];
 
-const DISCLAIMER =
-  "Not professional advice. Verify against the official sources before acting.";
+const DISCLAIMER = "Not professional advice. Verify with the source or a professional.";
 
 /** Strip the duplicated document-title prefix and TOC dot-leaders from section paths. */
 function displayPath(fullPath: string, title: string): string {
