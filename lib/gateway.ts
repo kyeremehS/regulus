@@ -116,6 +116,10 @@ const PRICING: Record<string, { input: number; output: number }> = {
   // Embeddings are input-only. Verified live 2026-11-26 ($0.02/M → 14 tok = $2.8e-7).
   "openai/text-embedding-3-small": { input: 0.02, output: 0 },
   "text-embedding-3-small": { input: 0.02, output: 0 },
+  // Paid (non-:free) nemotron variants — same models, verified live 2026-12-06
+  // after the free-models-per-day quota capped the product at 50 req/day.
+  "nvidia/nemotron-3-ultra-550b-a55b": { input: 0.5, output: 2.15 },
+  "nvidia/nemotron-3.5-lightning": { input: 0.06, output: 0.16 },
 };
 
 // --- Types ----------------------------------------------------------------
