@@ -24,29 +24,45 @@ function sse(event: object): Uint8Array {
 }
 
 /**
- * Trivial conversational input (greetings, thanks, basic meta) answered
- * locally: no retrieval, no model call, no abstention contract. Conservative
- * patterns only; anything else goes through the full pipeline.
+ * Trivial conversational input answered locally (no retrieval, no model).
+ * Deliberately LOOSE: common greetings/thanks/bye by first word or exact set,
+ * capped at 3 words, no question mark, no digits. Anything ambiguous
+ * ("how are you", "ok what is VAT") falls through to the pipeline, where the
+ * answerer prompt handles greetings conversationally instead of abstaining.
  */
 function localReply(message: string): string | null {
   const m = message.trim().toLowerCase();
-  if (m.length > 60) return null;
-  if (/^(hi+|hey+|hello+|yo|hiya|howdy|good (morning|afternoon|evening|day))[\s!.]*$/.test(m)) {
-    return "Hello. Ask me about Ghanaian tax and business law.";
-  }
-  if (/^(thanks|thank (you|u)|thankyou|appreciate it)[\s!.]*$/.test(m)) {
-    return "You're welcome.";
-  }
-  if (/^(bye+|goodbye|good night|see (you|ya)|talk later)[\s!.]*$/.test(m)) {
+  if (m.length > 60 || m.includes("?") || /\d/.test(m)) return null;
+  const bare = m.replace(/[!.]+$/, "");
+  const words = bare.split(/\s+/).filter(Boolean);
+  const first = words[0] ?? "";
+  const exact = new Set([
+    "hi", "hey", "hello", "yo", "hiya", "howdy",
+    "good morning", "good afternoon", "good evening", "good day",
+    "thanks", "thank you", "thank u", "thankyou", "appreciate it",
+    "bye", "goodbye", "good night", "see you", "talk later",
+    "ok", "okay", "cool", "great", "nice", "got it", "understood",
+    "who are you", "what are you", "what can you do", "what is regulus",
+    "tell me about you", "tell me about regulus", "about you",
+  ]);
+  const openers = new Set([
+    "hi", "hey", "hello", "yo", "hiya", "howdy",
+    "thanks", "thank", "bye", "ok", "okay", "cool", "great", "nice", "good",
+  ]);
+  const isExact = exact.has(bare);
+  const isLoose = openers.has(first) && words.length <= 3;
+  if (!isExact && !isLoose) return null;
+  if (first.startsWith("thank") || bare.startsWith("appreciate")) return "You're welcome.";
+  if (first.startsWith("bye") || bare.startsWith("see you") || bare.startsWith("talk later") || bare.startsWith("good night")) {
     return "Goodbye.";
   }
-  if (/^(ok(ay)?|cool|great|nice|got it|understood)[\s!.]*$/.test(m)) {
-    return "Ready when you are. Ask me about Ghanaian tax and business law.";
-  }
-  if (/^(who are you|what are you|what can you do|what is regulus|tell me about (you|regulus)|about you)[\s?.!]*$/.test(m)) {
+  if (["who are you", "what are you", "what can you do", "what is regulus", "tell me about you", "tell me about regulus", "about you"].includes(bare)) {
     return "I'm Regulus. I answer questions about Ghanaian tax and business law, with citations.";
   }
-  return null;
+  if (["ok", "okay", "cool", "great", "nice", "got it", "understood"].includes(bare)) {
+    return "Ready when you are. Ask me about Ghanaian tax or business law.";
+  }
+  return "Hello. Ask me about Ghanaian tax or business law.";
 }
 
 export async function POST(request: Request) {
