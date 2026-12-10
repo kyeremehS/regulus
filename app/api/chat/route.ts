@@ -23,6 +23,32 @@ function sse(event: object): Uint8Array {
   return new TextEncoder().encode(`data: ${JSON.stringify(event)}\n\n`);
 }
 
+/**
+ * Trivial conversational input (greetings, thanks, basic meta) answered
+ * locally: no retrieval, no model call, no abstention contract. Conservative
+ * patterns only; anything else goes through the full pipeline.
+ */
+function localReply(message: string): string | null {
+  const m = message.trim().toLowerCase();
+  if (m.length > 60) return null;
+  if (/^(hi+|hey+|hello+|yo|hiya|howdy|good (morning|afternoon|evening|day))[\s!.]*$/.test(m)) {
+    return "Hello. Ask me about Ghanaian tax and business law.";
+  }
+  if (/^(thanks|thank (you|u)|thankyou|appreciate it)[\s!.]*$/.test(m)) {
+    return "You're welcome.";
+  }
+  if (/^(bye+|goodbye|good night|see (you|ya)|talk later)[\s!.]*$/.test(m)) {
+    return "Goodbye.";
+  }
+  if (/^(ok(ay)?|cool|great|nice|got it|understood)[\s!.]*$/.test(m)) {
+    return "Ready when you are. Ask me about Ghanaian tax and business law.";
+  }
+  if (/^(who are you|what are you|what can you do|what is regulus|tell me about (you|regulus)|about you)[\s?.!]*$/.test(m)) {
+    return "I'm Regulus. I answer questions about Ghanaian tax and business law, with citations.";
+  }
+  return null;
+}
+
 export async function POST(request: Request) {
   let message: string;
   try {
@@ -36,6 +62,50 @@ export async function POST(request: Request) {
   }
   if (message.length > 4_000) {
     return Response.json({ error: "message too long (4,000 max)" }, { status: 400 });
+  }
+
+  // Local fast-path: greetings and pleasantries never touch retrieval/model.
+  const canned = localReply(message);
+  if (canned) {
+    const started = Date.now();
+    const latencyMs = Date.now() - started;
+    await persistTurn({
+      question: message,
+      answer: canned,
+      citations: null,
+      promptVersions: ["canned@1.0.0"],
+      spans: [],
+      totalTokens: 0,
+      costUsd: 0,
+      latencyMs,
+    });
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        controller.enqueue(sse({ type: "text", delta: canned }));
+        controller.enqueue(
+          sse({
+            type: "done",
+            trace: {
+              promptVersion: "canned@1.0.0",
+              corpusVersion: await manifestCorpusVersion(),
+              model: "canned",
+              provider: "local",
+              totalTokens: 0,
+              costUsd: 0,
+              latencyMs,
+            },
+          }),
+        );
+        controller.close();
+      },
+    });
+    return new Response(stream, {
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+      },
+    });
   }
 
   const turnStartedAt = Date.now();
